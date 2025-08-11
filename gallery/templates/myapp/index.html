@@ -1,39 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog Website</title>
-    <!-- Add Bootstrap CSS link here -->
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-</head>
-<body>
+  <head>
+    {% load static %}
+    <link
+      rel="icon"
+      type="image/png"
+      href="{% static 'gallery/images/Blog_logo.jpg' %}"
+    />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StoryGlide – Today's New Blogs</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      rel="stylesheet"
+      href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+    <style>
+      body {
+        background-color: #f8f9fa;
+      }
+      h1 {
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 40px;
+        color: #343a40;
+      }
+      .card {
+        border: none;
+        border-radius: 10px;
+        overflow: hidden;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.15);
+      }
+      .card-img-top {
+        height: 200px;
+        object-fit: cover;
+      }
+      .btn-custom {
+        border-radius: 20px;
+        padding: 5px 15px;
+        font-size: 0.9rem;
+      }
+      small {
+        color: #6c757d;
+      }
+    </style>
+  </head>
+  <body>
     <div class="container mt-5">
-        <h1>Today's New Blogs</h1>
-        <div class="row">
-            {% for product in products %}
-                <div class="col-md-4 mb-4">
-                    <div class="card">
-                        <a href="{% url 'product_detail' product.pk %}">
-                            <img src="{{ product.image.url }}" alt="{{ product.created_name }}" class="card-img-top">
-                        </a>
-                        <div class="card-body">
-                            <h5 class="card-title">{{ product.name }}</h5>
-                            <p class="card-text">{{ product.short_description }}</p>
-                            <a href="{% url 'edit_product' product.pk %}">Edit</a>
-                            <a href="{% url 'delete_product' product.pk %}">Delete</a> <br>
-                            <small class="card-text">Created at: {{ product.created_at }}</small> <br>
-                            <small class="card-text">Updated at: {{ product.updated_at }}</small>
-                        </div>
-                    </div>
-                </div>
-            {% endfor %}
+      <h1>📰 Today's New Blogs</h1>
+      <div class="row">
+        {% for product in products %}
+        <div class="col-md-4 mb-4">
+          <div class="card shadow-sm">
+            <a href="{% url 'product_detail' product.pk %}">
+              <img
+                src="{{ product.image.url }}"
+                alt="{{ product.created_name }}"
+                class="card-img-top"
+              />
+            </a>
+            <div class="card-body">
+              <h5 class="card-title">{{ product.name }}</h5>
+              <p class="card-text text-muted">
+                {{ product.short_description }}
+              </p>
+              <div class="d-flex justify-content-between">
+                <a
+                  href="{% url 'edit_product' product.pk %}"
+                  class="btn btn-warning btn-custom"
+                  >✏️ Edit</a
+                >
+                <a
+                  href="{% url 'delete_product' product.pk %}"
+                  class="btn btn-danger btn-custom"
+                  >🗑️ Delete</a
+                >
+              </div>
+              <hr />
+              <small>📅 Created: {{ product.created_at }}</small><br />
+              <small>♻️ Updated: {{ product.updated_at }}</small>
+            </div>
+          </div>
         </div>
+        {% empty %}
+        <div class="col-12 text-center">
+          <p class="text-muted">
+            No blogs available right now. Check back later!
+          </p>
+        </div>
+        {% endfor %}
+      </div>
     </div>
 
-    <!-- Add Bootstrap JS and jQuery scripts here (if needed) -->
+    <!-- Bootstrap JS and jQuery -->
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-</body>
+  </body>
 </html>

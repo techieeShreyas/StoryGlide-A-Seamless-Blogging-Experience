@@ -1,6 +1,30 @@
-<h2>Edit Blog Post</h2>
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Save Changes</button>
-</form>
+<div class="container mt-5">
+    <div class="card shadow-lg border-0">
+        <div class="card-body">
+            <h2 class="text-primary mb-4">✏️ Edit Blog Post</h2>
+            
+            <form method="post">
+                {% csrf_token %}
+                
+                <div class="mb-3">
+                    {{ form.as_p }}
+                </div>
+                
+                <button type="submit" class="btn btn-success btn-lg">💾 Save Changes</button>
+                <a href="{% url 'product_detail' form.instance.pk %}" class="btn btn-secondary btn-lg">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border-radius: 12px;
+    }
+    .btn {
+        border-radius: 8px;
+    }
+    form p {
+        margin-bottom: 1rem;
+    }
+</style>

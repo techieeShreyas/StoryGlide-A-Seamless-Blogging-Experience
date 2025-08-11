@@ -1,6 +1,14 @@
-<h2>Delete Blog Post</h2>
-<p>Are you sure you want to delete "{{ product.name }}"?</p>
-<form method="post">
-    {% csrf_token %}
-    <button type="submit">Yes, Delete</button>
-</form>
+<div class="container mt-5">
+    <div class="card shadow-lg border-0">
+        <div class="card-body text-center">
+            <h2 class="text-danger mb-4">🗑️ Delete Blog Post</h2>
+            <p class="lead">Are you sure you want to delete <strong>"{{ product.name }}"</strong>?</p>
+            
+            <form method="post" class="mt-4">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger btn-lg me-2">Yes, Delete</button>
+                <a href="{% url 'product_detail' product.pk %}" class="btn btn-secondary btn-lg">No, Go Back</a>
+            </form>
+        </div>
+    </div>
+</div>
